@@ -1,148 +1,65 @@
-from no3 import no
-from aula12_lista_circular import ListaLigadaCircularOrdenada
-class lirvos:
-    def __init__(self, nome, autor, genero, proximo=None):
-        self.nome = nome
+class Livro:
+    def __init__(self, titulo, autor):
+        self.titulo = titulo
         self.autor = autor
-        self.genero = genero
-        self.proximo = proximo
+        self.proximo = None
+        self.anterior = None
 
-    def __str__(self):
-        return f"{self.nome} ({self.autor}, {self.genero})" 
-    
-    
-    
-    
-class no:
-    def __init__(self, data):
-        self.data = data
-        self.next = None
-        
-        
-        
-        
-        
-        
-        class ListaLigadaCircular:
-            def __init__(self):
-                self.head = None
 
-            def is_empty(self):
-                return self.head is None
+class BibliotecaCircular:
+    def __init__(self):
+        self.inicio = None
 
-            def append(self, data):
-                new_node = no(data)
-                if self.is_empty():
-                    self.head = new_node
-                    new_node.next = self.head
-                else:
-                    current = self.head
-                    while current.next != self.head:
-                        current = current.next
-                    current.next = new_node
-                    new_node.next = self.head
+    def inserir_final(self, titulo, autor):
+        novo_livro = Livro(titulo, autor)
 
-            def display(self):
-                if self.is_empty():
-                    print("A lista está vazia.")
-                else:
-                    current = self.head
-                    while True:
-                        print(current.data, end=" -> ")
-                        current = current.next
-                        if current == self.head:
-                            break
-                    print("(voltando ao início)")
-        
-        
-        
-        if __name__ == "__main__":
-            lista_lirvos = ListaLigadaCircular()
-            lirvo1 = lirvos("O Senhor dos Anéis", "J.R.R. Tolkien", "Fantasia")
-            lirvo2 = lirvos("1984", "George Orwell", "Distopia")
-            lirvo3 = lirvos("O Pequeno Príncipe", "Antoine de Saint-Exupéry", "Infantil")  
-            
-            lista_lirvos.append(lirvo1)
-            lista_lirvos.append(lirvo2)
-            lista_lirvos.append(lirvo3)
-            
-                
-                
-                
-                
-                #fazer uma lista duplamente ligada circular de lirvos, com os atributos nome, autor e genero.
-            
-           
-        class no:
-            def __init__(self, data):
-                self.data = data
-                self.next = None
-                self.prev = None
-                
-                
-                
-                
-                
-                
-class ListaLigadaCircularDupla:
-            def __init__(self):
-                self.head = None
+        if self.inicio is None:
+            self.inicio = novo_livro
+            novo_livro.proximo = novo_livro
+            novo_livro.anterior = novo_livro
+            return
 
-            def is_empty(self):
-                return self.head is None
+        ultimo = self.inicio.anterior
 
-            def append(self, data):
-                new_node = no(data)
-                if self.is_empty():
-                    self.head = new_node
-                    new_node.next = self.head
-                    new_node.prev = self.head
-                else:
-                    current = self.head
-                    while current.next != self.head:
-                        current = current.next
-                    current.next = new_node
-                    new_node.prev = current
-                    new_node.next = self.head
-                    self.head.prev = new_node
+        novo_livro.proximo = self.inicio
+        self.inicio.anterior = novo_livro
+        novo_livro.anterior = ultimo
+        ultimo.proximo = novo_livro
 
-            def display(self):
-                if self.is_empty():
-                    print("A lista está vazia.")
-                else:
-                    current = self.head
-                    while True:
-                        print(current.data, end=" <-> ")
-                        current = current.next
-                        if current == self.head:
-                            break
-                    print("(voltando ao início)")  
-                    
-                    
-                    
-class lirvos:
-    def __init__(self, nome, autor, genero):
-        self.nome = nome
-        self.autor = autor
-        self.genero = genero
+    def exibir_avancando(self):
+        if self.inicio is None:
+            print("A biblioteca está vazia.")
+            return
 
-    def __str__(self):
-        return f"{self.nome} ({self.autor}, {self.genero})"
-    
-    
-    
-    
-    
-    
-    if __name__ == "__main__":
-        lista_lirvos_dupla = ListaLigadaCircularDupla()
-        lirvo1 = lirvos("O Senhor dos Anéis", "J.R.R. Tolkien", "Fantasia")
-        lirvo2 = lirvos("1984", "George Orwell", "Distopia")
-        lirvo3 = lirvos("O Pequeno Príncipe", "Antoine de Saint-Exupéry", "Infantil")  
-        
-        lista_lirvos_dupla.append(lirvo1)
-        lista_lirvos_dupla.append(lirvo2)
-        lista_lirvos_dupla.append(lirvo3)
-        
-        lista_lirvos_dupla.display()
-                                         
+        print("--- Ordem Normal (Próximo) ---")
+        atual = self.inicio
+        while True:
+            print(f"Título: {atual.titulo} | Autor: {atual.autor}")
+            atual = atual.proximo
+            if atual == self.inicio:
+                break
+
+    def exibir_voltando(self):
+        if self.inicio is None:
+            print("A biblioteca está vazia.")
+            return
+
+        print("\n--- Ordem Inversa (Anterior) ---")
+        ultimo = self.inicio.anterior
+        atual = ultimo
+        while True:
+            print(f"Título: {atual.titulo} | Autor: {atual.autor}")
+            atual = atual.anterior
+            if atual == ultimo:
+                break
+
+
+# Testando a estrutura
+biblioteca = BibliotecaCircular()
+
+biblioteca.inserir_final("Dom Casmurro", "Machado de Assis")
+biblioteca.inserir_final("1984", "George Orwell")
+biblioteca.inserir_final("O Senhor dos Anéis", "J.R.R. Tolkien")
+
+biblioteca.exibir_avancando()
+biblioteca.exibir_voltando()
