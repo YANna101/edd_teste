@@ -1,33 +1,48 @@
 import heapq
 
+class Planeta:
+    def __init__(self, nome, distancia):
+        self.nome = nome
+        self.distancia = distancia
+
+    def __lt__(self, other):
+        return self.distancia < other.distancia
+
+
+
+
 class FilaDePrioridade:
     def __init__(self):
-        self.fila = []
+        self.heap = []
 
-    # Aceita prioridade e o nome do planeta (evita o TypeError anterior)
-    def inserir(self, prioridade, planeta):
-        heapq.heappush(self.fila, (prioridade, planeta))
+    def inserir(self, planeta):
+        heapq.heappush(self.heap, planeta)
 
     def remover(self):
-        if not self.esta_vazia():
-            return heapq.heappop(self.fila)
-        return None
+        return heapq.heappop(self.heap)
 
     def esta_vazia(self):
-        return len(self.fila) == 0
+        return len(self.heap) == 0
 
-# --- Testando a fila de planetas ---
-fila_planetas = FilaDePrioridade()
+    def tamanho(self):
+        return len(self.heap)
+    
+    
+    
+if __name__ == "__main__":
+    fila = FilaDePrioridade()
 
-# Inserindo fora de ordem (prioridade = posição a partir do Sol)
-fila_planetas.inserir(4, "Marte")
-fila_planetas.inserir(1, "Mercúrio")
-fila_planetas.inserir(6, "Saturno")
-fila_planetas.inserir(3, "Terra")
-fila_planetas.inserir(2, "Vênus")
-fila_planetas.inserir(5, "Júpiter")
+    # Inserindo planetas na fila de prioridade
+    fila.inserir(Planeta("Mercúrio", 57.9))
+    fila.inserir(Planeta("Vênus", 108.2))
+    fila.inserir(Planeta("Terra", 149.6))
+    fila.inserir(Planeta("Marte", 227.9))
+    fila.inserir(Planeta("Júpiter", 778.3))
+    fila.inserir(Planeta("Saturno", 1427.0))
+    fila.inserir(Planeta("Urano", 2871.0))
+    fila.inserir(Planeta("Netuno", 4497.1))
 
-print("Ordem de estudo dos planetas (do mais próximo ao mais distante do Sol):")
-while not fila_planetas.esta_vazia():
-    posicao, planeta = fila_planetas.remover()
-    print(f"{posicao}º lugar: {planeta}")
+    # Removendo planetas da fila de prioridade e imprimindo-os
+    while not fila.esta_vazia():
+        planeta = fila.remover()
+        print(f"Planeta: {planeta.nome}, Distância: {planeta.distancia} milhões de km")
